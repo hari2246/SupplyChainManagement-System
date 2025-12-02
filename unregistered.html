@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Supply Chain DApp | Public View</title>
+
+  <script src="abi.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/ethers@5.7.2/dist/ethers.umd.min.js"></script>
+  <script src="app.js" defer></script>
+
+  <style>
+    body { font-family: Arial; margin:0; padding:0; }
+    header { padding:15px; text-align:center; background:#0d6efd; color:white; }
+    .container { display:flex; height:calc(100vh); }
+
+    /* Public Sidebar */
+    .sidebar {
+      width:230px; background:#222; color:white;
+      display:flex; flex-direction:column; padding:15px;
+    }
+    .nav-btn {
+      width:100%; padding:10px; border:none;
+      background:#0d6efd; color:white;
+      margin-bottom:10px; border-radius:6px; cursor:pointer;
+    }
+
+    main { flex:1; padding:20px; overflow:auto; }
+
+    .card {
+      background:white; padding:15px;
+      margin-bottom:20px; border-radius:10px;
+      max-width:600px; margin:auto;
+    }
+
+    input, select {
+      width:100%; padding:10px; margin-top:10px;
+      border-radius:6px; border:1px solid #ccc;
+    }
+
+    .btn {
+      width:100%; padding:10px; margin-top:15px;
+      background:#0d6efd; color:white;
+      border:none; border-radius:8px; cursor:pointer;
+    }
+
+    table { width:100%; border-collapse:collapse; margin-top:10px; }
+    th, td { border:1px solid #ccc; padding:8px; }
+    pre { background:#f7f7f7; padding:10px; border-radius:8px; }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h1>📦 Public Supply Chain Explorer</h1>
+  <p id="walletAddress"></p>
+</header>
+
+<div class="container">
+
+  <!-- PUBLIC SIDEBAR -->
+  <aside class="sidebar">
+    <h3>Navigation</h3>
+    <button class="nav-btn" onclick="showSection('allProductsSection')">All Products</button>
+    <button class="nav-btn" onclick="showSection('viewSection')">View Product</button>
+    <button class="nav-btn" onclick="showSection('eventsSection')">Events</button>
+    <button class="nav-btn" onclick="connectAndShowRequest()">Request Role</button>
+    <button class="nav-btn" onclick="location.href='index.html'">Back to Login</button>
+  </aside>
+
+  <main>
+
+    <!-- ROLE REQUEST SECTION (hidden initially) -->
+    <section class="card" id="unregisteredSection" style="display:none;">
+      <h2>🚫 You Are Not Registered</h2>
+      <p>You can request a role to access the full dashboard.</p>
+
+      <select id="requestedRole">
+        <option value="">Select role</option>
+        <option value="MANUFACTURER">Manufacturer</option>
+        <option value="SHIPPER">Shipper</option>
+        <option value="WAREHOUSE">Warehouse</option>
+        <option value="RETAILER">Retailer</option>
+      </select>
+
+      <button class="btn" onclick="requestUserRole()">Submit Role Request</button>
+      <p id="status"></p>
+    </section>
+
+    <!-- PUBLIC: ALL PRODUCTS -->
+    <section class="card" id="allProductsSection">
+      <h2>All Products</h2>
+      <button class="btn" onclick="loadAllProducts()">Load Products</button>
+
+      <table id="productsTable">
+        <thead>
+          <tr>
+            <th>ID</th><th>Name</th><th>Qty</th><th>Owner</th><th>State</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <!-- PUBLIC: VIEW PRODUCT -->
+    <section class="card" id="viewSection" style="display:none;">
+      <h2>View Product</h2>
+      <input id="viewProductId" placeholder="Product ID">
+      <button class="btn" onclick="viewProduct()">Search</button>
+      <pre id="productDetails"></pre>
+    </section>
+
+    <!-- PUBLIC: EVENTS -->
+    <section class="card" id="eventsSection" style="display:none;">
+      <h2>Blockchain Events</h2>
+      <button class="nav-btn" onclick="showSection('eventsSection'); loadRecentEvents();">
+        Events
+      </button>
+
+      <pre id="eventLog" style="height:540px; overflow:auto;"></pre>
+    </section>
+
+  </main>
+</div>
+
+</body>
+</html>

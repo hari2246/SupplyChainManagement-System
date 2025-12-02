@@ -1,0 +1,178 @@
+/* ------------------------------
+   GLOBAL STYLING
+--------------------------------*/
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+  background: #F3E8FF;   /* soft lavender */
+  color: #2c2c2c;
+}
+
+header {
+  background: white;
+  border-bottom: 1px solid #ddd;
+  padding: 12px;
+}
+
+h1, h2, h3 {
+  color: #5A0ABF;  /* deep purple heading */
+}
+
+/* ------------------------------
+   SIDEBAR
+--------------------------------*/
+.sidebar {
+  width: 230px;
+  background: #6A0DAD;   /* purple background */
+  color: white;
+  display: flex;
+  flex-direction: column;
+  padding: 14px;
+
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+
+.nav-area {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* ------------------------------
+   BUTTONS
+--------------------------------*/
+.nav-btn {
+  padding: 10px;
+  border-radius: 8px;
+  background: #8E44EC;       /* purple button */
+  color: white;
+  border: none;
+  cursor: pointer;
+  width: 100%;
+  transition: 0.2s;
+  font-weight: bold;
+}
+
+.nav-btn:hover {
+  background: #7A2EDB;
+}
+
+.logout-btn {
+  padding: 10px;
+  border-radius: 8px;
+  background: #C0392B;   /* keep logout red */
+  color: white;
+  border: none;
+  cursor: pointer;
+  margin-top: 10px;
+  font-weight: bold;
+}
+
+/* ------------------------------
+   MAIN & CONTAINER
+--------------------------------*/
+.container {
+  display: flex;
+  height: calc(100vh - 70px);
+  width: 100%;
+  overflow: hidden;
+}
+
+main {
+  flex: 1;
+  padding: 18px;
+  overflow-y: auto;
+  overflow-x: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 22px;
+  max-width: 9000px;
+  margin: 0 auto;
+}
+
+/* ------------------------------
+   CARD DESIGN
+--------------------------------*/
+.card {
+  width: 100%;
+  max-width: 560px;
+  background: white;
+  padding: 18px;
+  border-radius: 12px;
+
+  border-left: 6px solid #8E44EC;   /* purple accent stripe */
+  box-shadow: 0 4px 14px rgba(106, 13, 173, 0.12);  /* purple glow */
+}
+
+/* ------------------------------
+   FORM ELEMENTS
+--------------------------------*/
+input, select {
+  width: 100%;
+  padding: 10px;
+  margin: 8px 0;
+  border-radius: 8px;
+  border: 1px solid #bbb;
+  outline: none;
+  transition: 0.2s;
+  font-size: 15px;
+}
+
+input:focus, select:focus {
+  border-color: #8E44EC;
+  box-shadow: 0 0 5px rgba(142, 68, 236, 0.4);
+}
+
+/* ------------------------------
+   TABLES
+--------------------------------*/
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+table th {
+  background: #8E44EC;
+  color: white;
+  padding: 10px;
+  font-size: 14px;
+}
+
+table td {
+  border: 1px solid #e2d9f5;
+  padding: 8px;
+}
+
+/* ------------------------------
+   LOGIN PAGE BUTTON
+--------------------------------*/
+.btn {
+  background: #8E44EC;
+  color: white;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 16px;
+  width: 100%;
+  transition: 0.2s;
+}
+
+.btn:hover {
+  background: #6A0DAD;
+}
+
+/* Login card */
+.login-card {
+  background: white;
+  padding: 30px;
+  border-radius: 16px;
+  width: 450px;
+  margin: 40px auto;
+  box-shadow: 0 4px 18px rgba(106, 13, 173, 0.15);
+}

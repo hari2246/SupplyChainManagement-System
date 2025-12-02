@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Dashboard | Supply Chain DApp</title>
+  <link rel="stylesheet" href="style.css" />
+
+  <script src="abi.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/ethers@5.7.2/dist/ethers.umd.min.js"></script>
+  <script src="app.js" defer></script>
+
+  <style>
+    header { text-align:center; padding:10px; }
+    .sidebar {
+      width:230px;
+      background:rgba(255, 255, 255, 0.6);
+      color:white;
+      display:flex;
+      flex-direction:column;
+      justify-content:space-between;
+      padding:12px;
+    }
+    .nav-area { display:flex; flex-direction:column; gap:8px; }
+    .container {
+  display: flex;
+  height: calc(100vh - 70px);
+  width: 100%;
+  /* overflow: hidden;        prevent scroll outside */
+}
+
+main {
+  flex: 1;
+  padding: 18px;
+
+  overflow-y: auto;        /* scroll inside main */
+  overflow-x: auto;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;     /* center all cards */
+  gap: 20px;
+
+  width: 100%;
+  max-width: 100%;        /* keeps content centered nicely */
+  margin: 0;          /* horizontally center the main content */
+}
+
+
+
+    .card {
+      width:100%;
+      max-width:720px;
+      margin-bottom:16px;
+      background:white;
+      padding:15px;
+      border-radius:8px;
+    }
+    .nav-btn {
+      padding:10px;
+      border-radius:8px;
+      background:#0d6efd;
+      color:white;
+      border:none;
+      cursor:pointer;
+      width:100%;
+    }
+    .logout-btn {
+      padding:10px;
+      border-radius:8px;
+      background:#dc3545;
+      color:white;
+      border:none;
+      cursor:pointer;
+      width:100%;
+    }
+    input, select {
+      width:100%;
+      padding:8px;
+      margin:8px 0;
+      border-radius:6px;
+    }
+    table { width:100%; border-collapse:collapse; }
+    table th, table td { border:1px solid #ddd; padding:6px; text-align:left; }
+  </style>
+</head>
+
+<body>
+  <header>
+    <h1>📦 Supply Chain Dashboard</h1>
+    <p id="walletAddress"></p>
+  </header>
+
+  <div class="container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="nav-area" id="navArea"></div>
+      <button class="logout-btn" onclick="logout()">Logout</button>
+    </aside>
+
+    <!-- MAIN -->
+    <main id="mainContent">
+
+      <!-- ROLE MANAGEMENT -->
+      <section class="card" id="roleManagementSection">
+        <h2>Role Management (Admin)</h2>
+
+        <select id="roleName">
+          <option value="">Select Role</option>
+          <option value="MANUFACTURER">Manufacturer</option>
+          <option value="SHIPPER">Shipper</option>
+          <option value="WAREHOUSE">Warehouse</option>
+          <option value="RETAILER">Retailer</option>
+        </select>
+
+        <input id="roleAddress" placeholder="User address (0x...)" />
+
+        <button class="nav-btn" onclick="grantRole()">Grant</button>
+        <button class="nav-btn" style="background:#b22222;" onclick="revokeRole()">Revoke</button>
+      </section>
+
+      <!-- PENDING REQUESTS -->
+      <section class="card" id="pendingRequestsSection">
+        <h2>Pending Role Requests</h2>
+        <button class="nav-btn" onclick="viewPendingRequests()">Load Pending Requests</button>
+        <div id="pendingRequestsContainer"></div>
+      </section>
+
+      <!-- CREATE PRODUCT -->
+<section class="card" id="createProductSection">
+  <h2>Create Product (Manufacturer)</h2>
+
+  <input id="productName" placeholder="Product Name" />
+
+  <input id="companyName" placeholder="Company / Brand Name" />
+
+  <input id="batchNumber" placeholder="Batch Number (e.g., BATCH-2025-001)" />
+
+  <input id="manufactureLocation" placeholder="Manufacturing Location (City, Country)" />
+
+  <select id="productCategory">
+    <option value="">Select Product Category</option>
+    <option value="Electronics">Electronics</option>
+    <option value="Clothing & Apparel">Clothing & Apparel</option>
+    <option value="Cosmetics">Cosmetics</option>
+    <option value="Automobile Parts">Automobile Parts</option>
+    <option value="Household Items">Household Items</option>
+    <option value="Construction Materials">Construction Materials</option>
+  </select>
+
+  <!-- Hidden quantity (smart contract expects quantity) -->
+  <input id="productQuantity" type="number" value="1" style="display:none;" />
+
+  <input id="productMeta" placeholder="Extra Metadata / Product Reference Link" />
+
+  <button class="nav-btn" onclick="createProduct()">Create Product</button>
+</section>
+
+
+      <!-- TRANSFER (Retailer) -->
+      <section class="card" id="transferSection">
+        <h2>Transfer Ownership (Retailer)</h2>
+        <input id="transferProductId" type="number" placeholder="Product ID" />
+        <input id="newOwner" placeholder="New owner address" />
+        <button class="nav-btn" onclick="transferOwnership()">Transfer</button>
+      </section>
+
+      <!-- VIEW PRODUCT -->
+      <section class="card" id="viewSection">
+        <h2>View Product</h2>
+        <input id="viewProductId" type="number" placeholder="Product ID" />
+        <button class="nav-btn" onclick="viewProduct()">View</button>
+        <pre id="productDetails"></pre>
+      </section>
+
+      <!-- ALL PRODUCTS -->
+      <section class="card" id="allProductsSection">
+        <h2>All Products</h2>
+        <button class="nav-btn" onclick="loadAllProducts()">Load</button>
+        <table id="productsTable">
+          <thead>
+            <tr><th>ID</th><th>Name</th><th>Qty</th><th>Owner</th><th>State</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </section>
+
+      <!-- MY PRODUCTS -->
+      <section class="card" id="myProductsSection">
+        <h2>My Products</h2>
+        <button class="nav-btn" onclick="loadMyProducts()">Load My Products</button>
+        <div id="myProductsContainer"></div>
+      </section>
+
+      <!-- EVENTS -->
+      <section class="card" id="eventLogSection">
+        <h2>Blockchain Events</h2>
+        <pre id="eventLog"></pre>
+      </section>
+
+    </main>
+  </div>
+
+</body>
+</html>

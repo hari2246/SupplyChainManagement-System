@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Supply Chain DApp | Login</title>
+
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- ABI + Ethers + App -->
+  <script src="abi.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/ethers@5.7.2/dist/ethers.umd.min.js"></script>
+  <script src="app.js" defer></script>
+
+  <style>
+    .login-card {
+      padding: 30px;
+      background: #fff;
+      border-radius: 12px;
+      width: 500px;
+      margin: auto;
+      margin-top: 40px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      text-align: center;
+    }
+    .btn {
+      padding: 12px 20px;
+      background: #0d6efd;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+      width: 100%;
+    }
+    .btn:hover {
+      background: #0b5ed7;
+    }
+    #unregisteredUI {
+      width: 350px;
+      margin: 30px auto;
+      padding: 20px;
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+      display: none;
+      text-align: center;
+    }
+    select, button {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      border-radius: 6px;
+      font-size: 15px;
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <h1 style="text-align:center;">🚀 Supply Chain Management DApp</h1>
+    <p id="walletAddress" style="text-align:center;"></p>
+  </header>
+
+  <main>
+    <!-- LOGIN CARD -->
+    <div class="login-card">
+      <h2>Connect to Blockchain</h2>
+      <p>Login using MetaMask to continue</p>
+      <button class="btn" onclick="connectAndRedirect()">🔗 Connect Wallet</button>
+      <p id="status"></p>
+    </div>
+
+    <!-- UNREGISTERED ROLE REQUEST UI -->
+    <div id="unregisteredUI">
+      <h3>🚫 You Are Not Registered</h3>
+      <p>Your wallet does not have any Supply Chain role.</p>
+
+      <label for="requestedRole">Select Role</label>
+      <select id="requestedRole">
+        <option value="">Choose a role</option>
+        <option value="MANUFACTURER">Manufacturer</option>
+        <option value="SHIPPER">Shipper</option>
+        <option value="WAREHOUSE">Warehouse</option>
+        <option value="RETAILER">Retailer</option>
+      </select>
+
+      <!-- FIXED FUNCTION NAME -->
+      <button class="btn" onclick="requestUserRole()">Submit Request</button>
+      <p id="status"></p>
+    </div>
+  </main>
+  
+</body>
+</html>
